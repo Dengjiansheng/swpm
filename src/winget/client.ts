@@ -55,7 +55,7 @@ export function getUpgrades(): PackageInfo[] {
 
 // If the ID ends with … (truncated by winget's text output), search for the full ID.
 // Uses name/version for disambiguation when multiple packages share the truncated prefix.
-function resolveTruncatedId(pkg: { id: string; name: string; version: string }): string {
+export function resolveTruncatedId(pkg: { id: string; name: string; version: string }): string {
   const id = pkg.id;
   if (!id.endsWith("…")) return id;
   const partial = id.slice(0, -1);
