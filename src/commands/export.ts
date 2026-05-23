@@ -4,6 +4,7 @@ import chalk from "chalk";
 import yaml from "js-yaml";
 import { listInstalled, resolveTruncatedId } from "../winget/client";
 import { spinner } from "../ui/spinner";
+import { selectExportPackages } from "../ui/selector";
 
 export async function exportCommand(output: string | undefined): Promise<void> {
   const filePath = path.resolve(output || "swpm-packages.yaml");
@@ -24,13 +25,27 @@ export async function exportCommand(output: string | undefined): Promise<void> {
     (p) => p.id && !p.id.includes("\\") && !p.id.startsWith("MSIX\\")
   );
 
+  // Interactive selection
+  let selected;
+  try {
+    selected = await selectExportPackages(wingetPkgs);
+  } catch {
+    console.log(chalk.gray("\n已取消。\n"));
+    return;
+  }
+
+  if (selected.length === 0) {
+    console.log(chalk.gray("未选择任何软件，已取消。\n"));
+    return;
+  }
+
   // Resolve truncated IDs (ending with …)
-  const truncated = wingetPkgs.filter((p) => p.id.endsWith("…"));
+  const truncated = selected.filter((p) => p.id.endsWith("…"));
   if (truncated.length > 0) {
     console.log(chalk.gray(`正在解析 ${truncated.length} 个被截断的 ID...`));
   }
   const resolved: string[] = [];
-  for (const pkg of wingetPkgs) {
+  for (const pkg of selected) {
     if (pkg.id.endsWith("…")) {
       resolved.push(resolveTruncatedId(pkg));
     } else {
