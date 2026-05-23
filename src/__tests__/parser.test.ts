@@ -6,6 +6,12 @@ import {
   SEARCH_MULTI_OUTPUT,
   UPGRADE_OUTPUT,
   LIST_TRUNCATED_OUTPUT,
+  UNKNOWN_HEADER_OUTPUT,
+  NO_ID_OUTPUT,
+  NO_ID_WITH_AVAILABLE_OUTPUT,
+  NO_ID_SINGLE_VER_WITH_AVAIL_OUTPUT,
+  EN_LIST_OUTPUT,
+  EN_SEARCH_OUTPUT,
 } from "./fixtures";
 
 describe("parseList", () => {
@@ -110,5 +116,49 @@ describe("truncated IDs", () => {
     // The parser preserves the truncated ID as-is; resolution happens in client.ts
     expect(result[0].id).toContain("…");
     expect(result[0].name).toContain("…");
+  });
+});
+
+describe("edge cases", () => {
+  test("returns empty for unrecognized header (detectLang returns null)", () => {
+    const result = parseList(UNKNOWN_HEADER_OUTPUT);
+    expect(result).toHaveLength(0);
+  });
+
+  test("returns empty for data line with no valid ID token", () => {
+    // "SomeApp 1.2.3 winget" — no dotted or backslash token, no ID found
+    const result = parseSearch(NO_ID_OUTPUT);
+    // Data line has no identifiable ID → all parse strategies fail → filtered out
+    expect(result).toHaveLength(0);
+  });
+
+  test("no-ID line with two version tokens triggers hasAvailable fallback", () => {
+    // "SomeApp 1.0.0 2.0.0 winget" — two version tokens, no ID → line 295-304
+    const result = parseList(NO_ID_WITH_AVAILABLE_OUTPUT);
+    // No valid ID found → entry filtered out
+    expect(result).toHaveLength(0);
+  });
+
+  test("no-ID single version with available column triggers line 300-302", () => {
+    // "SomeApp foo 1.0.0 winget" — one version, hasAvailable, no ID
+    const result = parseList(NO_ID_SINGLE_VER_WITH_AVAIL_OUTPUT);
+    // No valid ID found → entry filtered out
+    expect(result).toHaveLength(0);
+  });
+
+  test("parses English locale list output", () => {
+    const result = parseList(EN_LIST_OUTPUT);
+    expect(result).toHaveLength(2);
+
+    const z7 = result.find((p) => p.id === "7zip.7zip");
+    expect(z7).toBeDefined();
+    expect(z7!.version).toBe("26.01");
+  });
+
+  test("parses English locale search with match column", () => {
+    const result = parseSearch(EN_SEARCH_OUTPUT);
+    expect(result).toHaveLength(1);
+    expect(result[0].id).toBe("Microsoft.VisualStudioCode");
+    expect(result[0].version).toBe("1.121.0");
   });
 });

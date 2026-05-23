@@ -44,3 +44,42 @@ export const LIST_TRUNCATED_OUTPUT = [
   "-----------------------------------------------------------------------------------------------------------------------",
   "Microsoft Windows Desktop Run… Microsoft.DotNet.DesktopRuntim… 8.0.1                    8.0.27                   winget",
 ].join("\r\n");
+
+// Unrecognized header (no Chinese or English keywords matched)
+export const UNKNOWN_HEADER_OUTPUT = "Some random text\r\nthat is not a winget header\r\nno packages here";
+
+// Data line with no dotted/slash ID — triggers no-ID fallback path
+export const NO_ID_OUTPUT = [
+  "\r   -                                                                                                                         名称           ID                     版本         源",
+  "----------------------------------------------------------",
+  "SomeApp 1.2.3 winget",
+].join("\r\n");
+
+// Two version tokens present, but no ID — tests hasAvailable+two-version fallback
+export const NO_ID_WITH_AVAILABLE_OUTPUT = [
+  "\r   -                                                                                                                            -    \\                                                                                                                         名称                           ID                              版本                     可用                     源",
+  "-----------------------------------------------------------------------------------------------------------------------",
+  "SomeApp 1.0.0 2.0.0 winget",
+].join("\r\n");
+
+// English locale output (list)
+export const EN_LIST_OUTPUT = [
+  "\r   -                                                                                                                            -    \\                                                                                                                         Name                           Id                              Version                  Available               Source",
+  "-----------------------------------------------------------------------------------------------------------------------",
+  "NVM for Windows 1.1.11         CoreyButler.NVMforWindows       1.1.11                   1.2.2                    winget",
+  "7-Zip 26.01 (x64)              7zip.7zip                       26.01                                             winget",
+].join("\r\n");
+
+// hasAvailable + single version, no ID → lines 300-302
+export const NO_ID_SINGLE_VER_WITH_AVAIL_OUTPUT = [
+  "\r   -                                                                                                                            -    \\                                                                                                                         名称                           ID                              版本                     可用                     源",
+  "-----------------------------------------------------------------------------------------------------------------------",
+  "SomeApp foo 1.0.0 winget",
+].join("\r\n");
+
+// English locale output (search with match column)
+export const EN_SEARCH_OUTPUT = [
+  "\r   -                                                                                                                         Name                           Id                              Version     Match                    Source",
+  "-----------------------------------------------------------------------------------------------------------------------",
+  "Microsoft Visual Studio Code   Microsoft.VisualStudioCode       1.121.0     Moniker: vscode         winget",
+].join("\r\n");
