@@ -1,22 +1,22 @@
 # swpm
 
-基于 [winget](https://github.com/microsoft/winget-cli) 的 Windows 软件包管理器 CLI。提供快速友好的批量升级、导出、同步功能。
+一个基于 [winget](https://github.com/microsoft/winget-cli) 的 Windows 软件管理命令行工具。支持交互式批量升级、配置文件导入导出，不用再手动复制粘贴那些长长的包名了。
 
 [English](README.md)
 
 ## 功能
 
-- **列出** 已安装软件
-- **搜索** winget 仓库
-- **安装 / 卸载** 软件包
-- **批量升级** — 交互式复选框选择
-- **导出** 已安装包到 YAML 配置文件
-- **同步** — 根据配置文件安装缺失的软件
+- 列出已安装的软件包
+- 搜索 winget 仓库
+- 安装 / 卸载软件包
+- 交互式升级（勾选想要的，跳过不需要的）
+- 导出当前环境到 YAML 文件
+- 同步 — 在新电脑上通过配置文件一键安装所有软件
 
 ## 环境要求
 
 - **Windows 10 1809+** 或 **Windows 11**
-- [App Installer (winget)](https://www.microsoft.com/p/app-installer/9nblggh4nns1) — 大部分 Windows 11 已预装
+- [App Installer (winget)](https://www.microsoft.com/p/app-installer/9nblggh4nns1)（Windows 11 已预装）
 - **Node.js >= 18**
 
 ## 安装
@@ -28,36 +28,21 @@ npm install -g swpm
 ## 用法
 
 ```bash
-# 列出已安装软件
-swpm list
-
-# 搜索软件
-swpm search vscode
-
-# 安装软件（使用精确的软件包 ID）
-swpm install 7zip.7zip
-
-# 卸载软件
-swpm uninstall 7zip.7zip
-
-# 交互式升级 — 选择要升级的软件
-swpm upgrade
-
-# 一键升级全部
-swpm upgrade --all
-
-# 升级指定软件
-swpm upgrade 7zip.7zip
-
-# 导出已安装软件列表到配置文件
-swpm export
-swpm export ./my-packages.yaml
-
-# 同步 — 根据配置文件安装缺失的软件
-swpm sync ./my-packages.yaml
+swpm list                          # 列出已安装软件
+swpm search vscode                 # 搜索软件包
+swpm install 7zip.7zip             # 通过包 ID 安装
+swpm uninstall 7zip.7zip           # 通过包 ID 卸载
+swpm upgrade                       # 交互式勾选升级
+swpm upgrade --all                 # 一键升级全部
+swpm upgrade 7zip.7zip             # 升级单个软件
+swpm export                        # 导出到 ./swpm-packages.yaml
+swpm export ./my-config.yaml       # 导出到指定路径
+swpm sync ./my-config.yaml         # 安装配置文件中缺失的软件
 ```
 
-### 导出格式
+### 导出与同步
+
+导出命令会把当前环境已安装的 winget 包保存为 YAML 文件：
 
 ```yaml
 packages:
@@ -66,11 +51,13 @@ packages:
   - Microsoft.VisualStudioCode
 ```
 
-导出命令会打开交互式选择界面。非微软软件和 VS Code 相关软件默认勾选，其他微软软件默认不勾选，可自由调整后确认导出。
+换了新电脑？运行 `swpm sync <配置文件>` 就能自动装上所有缺失的软件，已装好的会自动跳过。
+
+导出时会弹出选择界面，默认勾选非微软软件和 VS Code 相关内容，其他微软软件（OneDrive、.NET 运行时、Edge 等）默认不勾，避免把系统组件带到别的机器上。
 
 ## winget 异常修复
 
-如果 winget 基本功能损坏，在 PowerShell（管理员）中运行：
+如果 winget 出了问题，在管理员 PowerShell 中运行：
 
 ```powershell
 Get-AppxPackage -AllUsers *DesktopAppInstaller* | Reset-AppxPackage

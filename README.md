@@ -1,22 +1,22 @@
 # swpm
 
-A Windows package manager CLI built on top of [winget](https://github.com/microsoft/winget-cli). Provides a fast, user-friendly interface for managing software with batch upgrade, export, and sync support.
+A CLI wrapper around [winget](https://github.com/microsoft/winget-cli) that makes managing Windows software less painful. Interactive upgrades, config-based sync, no more copy-pasting long package IDs.
 
 [中文说明](README.zh-CN.md)
 
 ## Features
 
-- **List** installed packages
-- **Search** the winget repository
-- **Install / Uninstall** packages
-- **Batch upgrade** with interactive checkbox selection
-- **Export** installed packages to a YAML config file
-- **Sync** — install missing packages from a config file
+- List installed packages
+- Search the winget repository
+- Install and uninstall packages
+- Upgrade packages interactively (pick what you want with checkboxes)
+- Export your setup to a YAML file
+- Sync — install everything from a config file on a new machine
 
 ## Requirements
 
 - **Windows 10 1809+** or **Windows 11**
-- [App Installer (winget)](https://www.microsoft.com/p/app-installer/9nblggh4nns1) — pre-installed on most Windows 11 systems
+- [App Installer (winget)](https://www.microsoft.com/p/app-installer/9nblggh4nns1) (pre-installed on Windows 11)
 - **Node.js >= 18**
 
 ## Installation
@@ -28,36 +28,21 @@ npm install -g swpm
 ## Usage
 
 ```bash
-# List installed software
-swpm list
-
-# Search for a package
-swpm search vscode
-
-# Install a package (use the exact package ID)
-swpm install 7zip.7zip
-
-# Uninstall a package
-swpm uninstall 7zip.7zip
-
-# Interactive upgrade — select which packages to upgrade
-swpm upgrade
-
-# Upgrade all packages at once
-swpm upgrade --all
-
-# Upgrade a single package
-swpm upgrade 7zip.7zip
-
-# Export installed packages to a config file
-swpm export
-swpm export ./my-packages.yaml
-
-# Sync — install missing packages from a config file
-swpm sync ./my-packages.yaml
+swpm list                          # show installed packages
+swpm search vscode                 # search for a package
+swpm install 7zip.7zip             # install by package ID
+swpm uninstall 7zip.7zip           # uninstall by package ID
+swpm upgrade                       # interactive checkbox upgrade
+swpm upgrade --all                 # upgrade everything
+swpm upgrade 7zip.7zip             # upgrade a single package
+swpm export                        # export to ./swpm-packages.yaml
+swpm export ./my-config.yaml       # export to a custom path
+swpm sync ./my-config.yaml         # install missing packages
 ```
 
-### Export format
+### Export & Sync
+
+Export saves your installed winget packages to a YAML file:
 
 ```yaml
 packages:
@@ -66,11 +51,13 @@ packages:
   - Microsoft.VisualStudioCode
 ```
 
-The export command opens an interactive selector. Non-Microsoft packages and VS Code-related packages are checked by default; other Microsoft packages are unchecked. You can adjust the selection before writing the file.
+Run `swpm sync <file>` on another machine to install everything from that file. Missing packages are installed automatically, already-installed ones are skipped.
 
-## Fixing winget issues
+By default, the export selector pre-checks non-Microsoft packages and VS Code-related packages. Other Microsoft packages (OneDrive, .NET runtimes, Edge, etc.) are unchecked so you don't accidentally carry system components to another machine.
 
-If winget's core functionality is broken, run this in PowerShell as administrator:
+## Fixing winget
+
+If winget stops working, run this in an administrator PowerShell window:
 
 ```powershell
 Get-AppxPackage -AllUsers *DesktopAppInstaller* | Reset-AppxPackage
