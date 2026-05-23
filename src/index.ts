@@ -7,6 +7,8 @@ import { searchCommand } from "./commands/search";
 import { installCommand } from "./commands/install";
 import { uninstallCommand } from "./commands/uninstall";
 import { upgradeCommand } from "./commands/upgrade";
+import { exportCommand } from "./commands/export";
+import { syncCommand } from "./commands/sync";
 
 const program = new Command();
 
@@ -48,6 +50,16 @@ program
     upgradeCommand(id, options.all ?? false)
   );
 
+program
+  .command("export [path]")
+  .description("导出已安装的 winget 软件列表为 YAML 文件（默认 ./swpm-packages.yaml）")
+  .action((path: string | undefined) => exportCommand(path));
+
+program
+  .command("sync <path>")
+  .description("根据 YAML 配置文件同步软件（安装缺失的包）")
+  .action((path: string) => syncCommand(path));
+
 program.addHelpText(
   "after",
   `
@@ -59,6 +71,9 @@ ${chalk.gray("示例:")}
   ${chalk.cyan("swpm upgrade")}                   交互式选择升级
   ${chalk.cyan("swpm upgrade --all")}             一键升级全部
   ${chalk.cyan("swpm upgrade 7zip.7zip")}         升级指定软件
+  ${chalk.cyan("swpm export")}                   导出已安装软件列表
+  ${chalk.cyan("swpm export ./my-packages.yaml")} 导出到指定路径
+  ${chalk.cyan("swpm sync ./my-packages.yaml")}   同步安装缺失的软件
 
 ${chalk.gray("提示: winget 功能异常时，可在 PowerShell 中运行以下命令修复：")}
   ${chalk.yellow("Get-AppxPackage -AllUsers *DesktopAppInstaller* | Reset-AppxPackage")}
