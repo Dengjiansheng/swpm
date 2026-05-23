@@ -1,13 +1,14 @@
 import chalk from "chalk";
 import { uninstall as uninstallWinget } from "../winget/client";
+import { t } from "../i18n";
 
 export async function uninstallCommand(id: string): Promise<void> {
-  console.log(chalk.cyan(`卸载 ${id}...\n`));
+  console.log(chalk.cyan(`${t("uninstall.uninstalling")} ${id}...\n`));
   try {
     await uninstallWinget(id);
-    console.log(chalk.green(`\n✓ ${id} 卸载完成\n`));
+    console.log(chalk.green(`\n✓ ${id} ${t("uninstall.success")}\n`));
   } catch (err: any) {
-    console.error(chalk.red(`\n✗ 卸载失败: ${err.message}`));
+    console.error(chalk.red(`\n✗ ${t("uninstall.fail")}: ${err.message}`));
     process.exit(1);
   }
 }

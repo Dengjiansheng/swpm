@@ -57,6 +57,15 @@ Run `swpm sync <file>` on another machine to install everything from that file. 
 
 By default, the export selector pre-checks non-Microsoft packages and VS Code-related packages. Other Microsoft packages (OneDrive, .NET runtimes, Edge, etc.) are unchecked so you don't accidentally carry system components to another machine.
 
+## Languages
+
+```bash
+swpm lang           # interactive language selector
+SWPM_LANG=ja        # or set via environment variable
+```
+
+Supported: English (default), 简体中文, 繁體中文, 日本語, 한국어.
+
 ## Fixing winget
 
 If winget stops working, run this in an administrator PowerShell window:

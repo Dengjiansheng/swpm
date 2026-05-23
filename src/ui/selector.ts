@@ -1,10 +1,11 @@
 import { checkbox, Separator } from "@inquirer/prompts";
 import chalk from "chalk";
 import { PackageInfo } from "../types";
+import { t } from "../i18n";
 
 export async function selectPackages(upgrades: PackageInfo[]): Promise<PackageInfo[]> {
   if (upgrades.length === 0) {
-    console.log(chalk.green("🎉 所有软件已是最新版本！"));
+    console.log(chalk.green(t("upgrade.allUpToDate")));
     return [];
   }
 
@@ -15,7 +16,7 @@ export async function selectPackages(upgrades: PackageInfo[]): Promise<PackageIn
   }));
 
   const selected = await checkbox({
-    message: `发现 ${upgrades.length} 个可升级软件（空格切换，回车确认）`,
+    message: `${t("upgrade.select")}`,
     choices: [
       new Separator(chalk.gray("-".repeat(60))),
       ...choices,
@@ -36,14 +37,13 @@ export async function selectPackages(upgrades: PackageInfo[]): Promise<PackageIn
 
 export async function selectExportPackages(packages: PackageInfo[]): Promise<PackageInfo[]> {
   if (packages.length === 0) {
-    console.log(chalk.gray("没有可导出的软件。"));
+    console.log(chalk.gray(t("export.noPackages")));
     return [];
   }
 
   const choices = packages.map((pkg) => {
     const isMs = pkg.id.startsWith("Microsoft.");
     const isVs = pkg.id.startsWith("Microsoft.VisualStudio") || pkg.id.startsWith("Microsoft.VisualStudioCode");
-    // Default: non-Microsoft → checked; Microsoft but VS-related → checked; other Microsoft → unchecked
     const defaultChecked = !isMs || isVs;
 
     return {
@@ -54,7 +54,7 @@ export async function selectExportPackages(packages: PackageInfo[]): Promise<Pac
   });
 
   const selected = await checkbox({
-    message: `选择要导出的软件（空格切换，回车确认）`,
+    message: t("export.select"),
     choices: [
       new Separator(chalk.gray("-".repeat(60))),
       ...choices,

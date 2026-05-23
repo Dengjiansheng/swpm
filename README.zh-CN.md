@@ -57,6 +57,15 @@ packages:
 
 导出时会弹出选择界面，默认勾选非微软软件和 VS Code 相关内容，其他微软软件（OneDrive、.NET 运行时、Edge 等）默认不勾，避免把系统组件带到别的机器上。
 
+## 多语言
+
+```bash
+swpm lang            # 交互式语言选择
+SWPM_LANG=ja         # 或通过环境变量设置
+```
+
+支持：English（默认）、简体中文、繁體中文、日本語、한국어。
+
 ## winget 异常修复
 
 如果 winget 出了问题，在管理员 PowerShell 中运行：

@@ -9,75 +9,92 @@ import { uninstallCommand } from "./commands/uninstall";
 import { upgradeCommand } from "./commands/upgrade";
 import { exportCommand } from "./commands/export";
 import { syncCommand } from "./commands/sync";
+import { langCommand, initLang } from "./commands/lang";
+import { t } from "./i18n";
 
-const program = new Command();
+async function main(): Promise<void> {
+  const isHelp = process.argv.slice(2).length === 0;
+  await initLang(isHelp);
 
-program
-  .name("swpm")
-  .description("基于 winget 的 Windows 软件包管理器")
-  .version("1.0.0");
+  const program = new Command();
 
-program
-  .command("list")
-  .alias("ls")
-  .description("列出已安装的软件")
-  .action(() => listCommand());
+  program
+    .name("swpm")
+    .description("A winget-based Windows software package manager")
+    .version("1.0.0");
 
-program
-  .command("search <keyword>")
-  .alias("find")
-  .description("搜索软件包")
-  .action((keyword: string) => searchCommand(keyword));
+  program
+    .command("list")
+    .alias("ls")
+    .description(t("list.description"))
+    .action(() => listCommand());
 
-program
-  .command("install <id>")
-  .alias("i")
-  .description("安装软件（使用软件 ID）")
-  .action((id: string) => installCommand(id));
+  program
+    .command("search <keyword>")
+    .alias("find")
+    .description(t("search.description"))
+    .action((keyword: string) => searchCommand(keyword));
 
-program
-  .command("uninstall <id>")
-  .alias("rm")
-  .description("卸载软件（使用软件 ID）")
-  .action((id: string) => uninstallCommand(id));
+  program
+    .command("install <id>")
+    .alias("i")
+    .description(t("install.description"))
+    .action((id: string) => installCommand(id));
 
-program
-  .command("upgrade [id]")
-  .alias("up")
-  .description("升级软件。无参数时进入交互模式，可勾选要升级的软件")
-  .option("-a, --all", "升级所有可升级的软件")
-  .action((id: string | undefined, options: { all?: boolean }) =>
-    upgradeCommand(id, options.all ?? false)
-  );
+  program
+    .command("uninstall <id>")
+    .alias("rm")
+    .description(t("uninstall.description"))
+    .action((id: string) => uninstallCommand(id));
 
-program
-  .command("export [path]")
-  .description("导出已安装的 winget 软件列表为 YAML 文件（默认 ./swpm-packages.yaml）")
-  .action((path: string | undefined) => exportCommand(path));
+  program
+    .command("upgrade [id]")
+    .alias("up")
+    .description(t("upgrade.description"))
+    .option("-a, --all", t("upgrade.all"))
+    .action((id: string | undefined, options: { all?: boolean }) =>
+      upgradeCommand(id, options.all ?? false)
+    );
 
-program
-  .command("sync <path>")
-  .description("根据 YAML 配置文件同步软件（安装缺失的包）")
-  .action((path: string) => syncCommand(path));
+  program
+    .command("export [path]")
+    .description(t("export.description"))
+    .action((path: string | undefined) => exportCommand(path));
 
-program.addHelpText(
-  "after",
-  `
-${chalk.gray("示例:")}
-  ${chalk.cyan("swpm list")}                      列出已安装软件
-  ${chalk.cyan("swpm search vscode")}             搜索软件
-  ${chalk.cyan("swpm install Microsoft.VisualStudioCode")}  安装软件
-  ${chalk.cyan("swpm uninstall Microsoft.VisualStudioCode")} 卸载软件
-  ${chalk.cyan("swpm upgrade")}                   交互式选择升级
-  ${chalk.cyan("swpm upgrade --all")}             一键升级全部
-  ${chalk.cyan("swpm upgrade 7zip.7zip")}         升级指定软件
-  ${chalk.cyan("swpm export")}                   导出已安装软件列表
-  ${chalk.cyan("swpm export ./my-packages.yaml")} 导出到指定路径
-  ${chalk.cyan("swpm sync ./my-packages.yaml")}   同步安装缺失的软件
+  program
+    .command("sync <path>")
+    .description(t("sync.description"))
+    .action((path: string) => syncCommand(path));
 
-${chalk.gray("提示: winget 功能异常时，可在 PowerShell 中运行以下命令修复：")}
+  program
+    .command("lang")
+    .description(t("lang.description"))
+    .action(() => langCommand());
+
+  if (isHelp) {
+    program.addHelpText(
+      "after",
+      `
+${chalk.gray(t("examples"))}:
+  ${chalk.cyan("swpm list")}                      ${t("examples.list")}
+  ${chalk.cyan("swpm search vscode")}             ${t("examples.search")}
+  ${chalk.cyan("swpm install Microsoft.VisualStudioCode")}  ${t("examples.install")}
+  ${chalk.cyan("swpm uninstall Microsoft.VisualStudioCode")} ${t("examples.uninstall")}
+  ${chalk.cyan("swpm upgrade")}                   ${t("examples.upgrade")}
+  ${chalk.cyan("swpm upgrade --all")}             ${t("examples.upgradeAll")}
+  ${chalk.cyan("swpm upgrade 7zip.7zip")}         ${t("examples.upgradeOne")}
+  ${chalk.cyan("swpm export")}                   ${t("examples.export")}
+  ${chalk.cyan("swpm export ./my-packages.yaml")} ${t("examples.exportPath")}
+  ${chalk.cyan("swpm sync ./my-packages.yaml")}   ${t("examples.sync")}
+  ${chalk.cyan("swpm lang")}                     ${t("examples.lang")}
+
+${chalk.gray(t("winget.tip"))}:
   ${chalk.yellow("Get-AppxPackage -AllUsers *DesktopAppInstaller* | Reset-AppxPackage")}
 `
-);
+    );
+  }
 
-program.parse();
+  program.parse();
+}
+
+main();

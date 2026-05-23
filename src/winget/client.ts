@@ -1,6 +1,7 @@
 import { spawnSync, spawn } from "child_process";
 import { PackageInfo } from "../types";
 import { parseList, parseSearch, parseUpgrade } from "./parser";
+import { t } from "../i18n";
 
 const WINGET = "winget.exe";
 
@@ -8,7 +9,7 @@ function ensureWinget(): void {
   const r = spawnSync(WINGET, ["--version"], { stdio: "pipe" });
   if (r.status !== 0) {
     throw new Error(
-      "winget 未找到。请确保已安装 App Installer（Windows 10 1809+ 或 Windows 11）。"
+      "winget not found. Please install App Installer (Windows 10 1809+ or Windows 11)."
     );
   }
 }
@@ -26,7 +27,7 @@ function execRead(args: string[]): string {
 function execWrite(args: string[]): Promise<void> {
   ensureWinget();
   const cmd = `${WINGET} ${args.join(" ")}`;
-  console.log(`[swpm] 执行: ${cmd}`);
+  console.log(`[swpm] ${t("executing")}: ${cmd}`);
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, [], {
       stdio: "inherit",
@@ -35,9 +36,9 @@ function execWrite(args: string[]): Promise<void> {
     });
     child.on("close", (code, signal) => {
       if (code === 0) resolve();
-      else reject(new Error(`winget 退出码: ${code}${signal ? ` (信号: ${signal})` : ""}`));
+      else reject(new Error(`winget ${t("exitCode")}: ${code}${signal ? ` (${t("signal")}: ${signal})` : ""}`));
     });
-    child.on("error", (err) => reject(new Error(`无法启动 winget: ${err.message}`)));
+    child.on("error", (err) => reject(new Error(`${t("launchFail")}: ${err.message}`)));
   });
 }
 
@@ -53,15 +54,12 @@ export function getUpgrades(): PackageInfo[] {
   return parseUpgrade(execRead(["upgrade"]));
 }
 
-// If the ID ends with … (truncated by winget's text output), search for the full ID.
-// Uses name/version for disambiguation when multiple packages share the truncated prefix.
 export function resolveTruncatedId(pkg: { id: string; name: string; version: string }): string {
   const id = pkg.id;
   if (!id.endsWith("…")) return id;
   const partial = id.slice(0, -1);
   const results = parseSearch(execRead(["search", partial]));
 
-  // Best: ID starts with partial AND major.minor version matches
   const verPrefix = pkg.version ? pkg.version.split(".").slice(0, 2).join(".") : "";
   const best = results.find((r) => {
     if (!r.id || !r.id.startsWith(partial)) return false;
@@ -70,7 +68,6 @@ export function resolveTruncatedId(pkg: { id: string; name: string; version: str
   });
   if (best) return best.id;
 
-  // Fallback: any ID starting with the partial
   const exact = results.find((r) => r.id && r.id.startsWith(partial));
   if (exact) return exact.id;
 

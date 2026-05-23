@@ -1,15 +1,16 @@
 import Table from "cli-table3";
 import chalk from "chalk";
 import { PackageInfo } from "../types";
+import { t } from "../i18n";
 
 export function renderPackageTable(packages: PackageInfo[], showAvailable: boolean = true): string {
   if (packages.length === 0) {
-    return chalk.gray("  没有找到匹配的软件包。");
+    return chalk.gray("  No matching packages found.");
   }
 
-  const head = [chalk.bold("名称"), chalk.bold("ID"), chalk.bold("当前版本")];
+  const head = [chalk.bold("Name"), chalk.bold("ID"), chalk.bold("Version")];
   if (showAvailable) {
-    head.push(chalk.bold("可用版本"));
+    head.push(chalk.bold("Available"));
   }
 
   const table = new Table({
