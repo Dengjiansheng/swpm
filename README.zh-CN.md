@@ -25,6 +25,8 @@
 npm install -g swpm
 ```
 
+> **仅支持 Windows。** macOS 和 Linux 下安装会直接失败——swpm 封装的是 winget，Windows 专属。
+
 ## 用法
 
 ```bash

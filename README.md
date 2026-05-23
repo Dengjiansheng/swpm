@@ -25,6 +25,8 @@ A CLI wrapper around [winget](https://github.com/microsoft/winget-cli) that make
 npm install -g swpm
 ```
 
+> **Windows only.** Installation will fail on macOS and Linux — swpm wraps winget, which is part of Windows.
+
 ## Usage
 
 ```bash
