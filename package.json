@@ -1,17 +1,48 @@
 {
   "name": "swpm",
   "version": "1.0.0",
-  "description": "Winget-based software package manager for Windows",
+  "description": "A winget-based Windows software package manager CLI with batch upgrade, export, and sync support",
   "bin": {
     "swpm": "./dist/index.js"
   },
+  "files": [
+    "dist/"
+  ],
   "scripts": {
     "dev": "tsx src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
   },
+  "keywords": [
+    "winget",
+    "windows",
+    "package-manager",
+    "cli",
+    "software",
+    "installer",
+    "upgrade",
+    "export",
+    "sync"
+  ],
+  "author": "Dengjiansheng",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dengjiansheng/swpm.git"
+  },
+  "homepage": "https://github.com/Dengjiansheng/swpm#readme",
+  "bugs": {
+    "url": "https://github.com/Dengjiansheng/swpm/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "win32"
+  ],
   "dependencies": {
     "@inquirer/prompts": "^7.6.1",
     "chalk": "^5.4.1",
