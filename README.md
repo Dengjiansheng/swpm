@@ -8,7 +8,7 @@ A CLI wrapper around [winget](https://github.com/microsoft/winget-cli) that make
 
 - List installed packages
 - Search the winget repository
-- Install and uninstall packages
+- Install and uninstall packages (uninstall also supports interactive multi-select)
 - Upgrade packages interactively (pick what you want with checkboxes)
 - Export your setup to a YAML file
 - Sync — install everything from a config file on a new machine
@@ -34,12 +34,14 @@ swpm list                          # show installed packages
 swpm search vscode                 # search for a package
 swpm install 7zip.7zip             # install by package ID
 swpm uninstall 7zip.7zip           # uninstall by package ID
+swpm uninstall                     # interactive uninstall (multi-select, unchecked by default)
 swpm upgrade                       # interactive checkbox upgrade
 swpm upgrade --all                 # upgrade everything
 swpm upgrade 7zip.7zip             # upgrade a single package
 swpm export                        # export to ./swpm-packages.yaml
 swpm export ./my-config.yaml       # export to a custom path
 swpm sync ./my-config.yaml         # install missing packages
+swpm lang                          # change display language
 ```
 
 ### Export & Sync

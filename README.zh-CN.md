@@ -8,7 +8,7 @@
 
 - 列出已安装的软件包
 - 搜索 winget 仓库
-- 安装 / 卸载软件包
+- 安装 / 卸载软件包（卸载支持交互式多选）
 - 交互式升级（勾选想要的，跳过不需要的）
 - 导出当前环境到 YAML 文件
 - 同步 — 在新电脑上通过配置文件一键安装所有软件
@@ -34,12 +34,14 @@ swpm list                          # 列出已安装软件
 swpm search vscode                 # 搜索软件包
 swpm install 7zip.7zip             # 通过包 ID 安装
 swpm uninstall 7zip.7zip           # 通过包 ID 卸载
+swpm uninstall                     # 交互式卸载（多选，默认不勾）
 swpm upgrade                       # 交互式勾选升级
 swpm upgrade --all                 # 一键升级全部
 swpm upgrade 7zip.7zip             # 升级单个软件
 swpm export                        # 导出到 ./swpm-packages.yaml
 swpm export ./my-config.yaml       # 导出到指定路径
 swpm sync ./my-config.yaml         # 安装配置文件中缺失的软件
+swpm lang                          # 切换显示语言
 ```
 
 ### 导出与同步
