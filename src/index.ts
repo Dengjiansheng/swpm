@@ -42,10 +42,10 @@ async function main(): Promise<void> {
     .action((id: string) => installCommand(id));
 
   program
-    .command("uninstall <id>")
+    .command("uninstall [id]")
     .alias("rm")
     .description(t("uninstall.description"))
-    .action((id: string) => uninstallCommand(id));
+    .action((id: string | undefined) => uninstallCommand(id));
 
   program
     .command("upgrade [id]")

@@ -4,7 +4,7 @@
   "list.description": "설치된 소프트웨어 목록 표시",
   "search.description": "패키지 검색",
   "install.description": "패키지 설치 (패키지 ID 사용)",
-  "uninstall.description": "패키지 제거 (패키지 ID 사용)",
+  "uninstall.description": "패키지 제거. ID 미지정 시 인터랙티브 모드",
   "upgrade.description": "패키지 업그레이드. ID 미지정 시 인터랙티브 모드",
   "export.description": "설치된 winget 패키지를 YAML 파일로 내보내기 (기본값 ./swpm-packages.yaml)",
   "sync.description": "YAML 설정 파일에서 패키지 동기화 (누락된 패키지 설치)",
@@ -72,5 +72,10 @@
   "executing": "실행 중",
   "exitCode": "종료 코드",
   "signal": "신호",
-  "launchFail": "winget 시작 실패"
+  "launchFail": "winget 시작 실패",
+  "uninstall.getting": "설치된 소프트웨어 가져오는 중...",
+  "uninstall.starting": "{0}개 패키지 제거 시작...",
+  "uninstall.summary": "제거 요약",
+  "uninstall.noPackages": "제거할 패키지가 없습니다.",
+  "uninstall.select": "제거할 패키지 선택 (스페이스로 전환, Enter로 확인)"
 }

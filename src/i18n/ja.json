@@ -4,7 +4,7 @@
   "list.description": "インストール済みソフトウェアを一覧表示",
   "search.description": "パッケージを検索",
   "install.description": "パッケージをインストール（パッケージIDを使用）",
-  "uninstall.description": "パッケージをアンインストール（パッケージIDを使用）",
+  "uninstall.description": "パッケージをアンインストール。ID未指定時はインタラクティブモード",
   "upgrade.description": "パッケージをアップグレード。ID未指定時はインタラクティブモード",
   "export.description": "インストール済みパッケージをYAMLファイルにエクスポート（デフォルト ./swpm-packages.yaml）",
   "sync.description": "YAML設定ファイルからパッケージを同期（不足分をインストール）",
@@ -72,5 +72,10 @@
   "executing": "実行中",
   "exitCode": "終了コード",
   "signal": "シグナル",
-  "launchFail": "wingetの起動に失敗"
+  "launchFail": "wingetの起動に失敗",
+  "uninstall.getting": "インストール済みソフトウェアを取得中...",
+  "uninstall.starting": "{0}個のパッケージのアンインストールを開始...",
+  "uninstall.summary": "アンインストール集計",
+  "uninstall.noPackages": "アンインストール可能なパッケージがありません。",
+  "uninstall.select": "アンインストールするパッケージを選択（スペースで切替、Enterで確定）"
 }

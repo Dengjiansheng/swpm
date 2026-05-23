@@ -3,6 +3,14 @@ import chalk from "chalk";
 import { PackageInfo } from "../types";
 import { t } from "../i18n";
 
+const theme = {
+  icon: {
+    checked: chalk.green("✓"),
+    unchecked: " ",
+    cursor: chalk.cyan("❯"),
+  },
+};
+
 export async function selectPackages(upgrades: PackageInfo[]): Promise<PackageInfo[]> {
   if (upgrades.length === 0) {
     console.log(chalk.green(t("upgrade.allUpToDate")));
@@ -15,7 +23,7 @@ export async function selectPackages(upgrades: PackageInfo[]): Promise<PackageIn
     checked: true,
   }));
 
-  const selected = await checkbox({
+  return checkbox({
     message: `${t("upgrade.select")}`,
     choices: [
       new Separator(chalk.gray("-".repeat(60))),
@@ -23,16 +31,8 @@ export async function selectPackages(upgrades: PackageInfo[]): Promise<PackageIn
       new Separator(chalk.gray("-".repeat(60))),
     ],
     pageSize: 15,
-    theme: {
-      icon: {
-        checked: chalk.green("✓"),
-        unchecked: " ",
-        cursor: chalk.cyan("❯"),
-      },
-    },
+    theme,
   });
-
-  return selected;
 }
 
 export async function selectExportPackages(packages: PackageInfo[]): Promise<PackageInfo[]> {
@@ -53,7 +53,7 @@ export async function selectExportPackages(packages: PackageInfo[]): Promise<Pac
     };
   });
 
-  const selected = await checkbox({
+  return checkbox({
     message: t("export.select"),
     choices: [
       new Separator(chalk.gray("-".repeat(60))),
@@ -61,14 +61,30 @@ export async function selectExportPackages(packages: PackageInfo[]): Promise<Pac
       new Separator(chalk.gray("-".repeat(60))),
     ],
     pageSize: 15,
-    theme: {
-      icon: {
-        checked: chalk.green("✓"),
-        unchecked: " ",
-        cursor: chalk.cyan("❯"),
-      },
-    },
+    theme,
   });
+}
 
-  return selected;
+export async function selectUninstallPackages(packages: PackageInfo[]): Promise<PackageInfo[]> {
+  if (packages.length === 0) {
+    console.log(chalk.gray(t("uninstall.noPackages")));
+    return [];
+  }
+
+  const choices = packages.map((pkg) => ({
+    name: `${chalk.bold(pkg.name)}  ${chalk.gray("[" + pkg.id + "]")}`,
+    value: pkg,
+    checked: false,
+  }));
+
+  return checkbox({
+    message: t("uninstall.select"),
+    choices: [
+      new Separator(chalk.gray("-".repeat(60))),
+      ...choices,
+      new Separator(chalk.gray("-".repeat(60))),
+    ],
+    pageSize: 15,
+    theme,
+  });
 }

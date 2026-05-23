@@ -4,7 +4,7 @@
   "list.description": "列出已安裝的軟體",
   "search.description": "搜尋軟體套件",
   "install.description": "安裝軟體（使用軟體套件 ID）",
-  "uninstall.description": "解除安裝軟體（使用軟體套件 ID）",
+  "uninstall.description": "解除安裝軟體。無參數時進入互動模式，可勾選要解除安裝的軟體",
   "upgrade.description": "升級軟體。無參數時進入互動模式，可勾選要升級的軟體",
   "export.description": "匯出已安裝的 winget 軟體列表為 YAML 檔案（預設 ./swpm-packages.yaml）",
   "sync.description": "根據 YAML 設定檔同步軟體（安裝缺少的套件）",
@@ -72,5 +72,10 @@
   "executing": "執行",
   "exitCode": "結束代碼",
   "signal": "訊號",
-  "launchFail": "無法啟動 winget"
+  "launchFail": "無法啟動 winget",
+  "uninstall.getting": "正在取得已安裝的軟體...",
+  "uninstall.starting": "開始解除安裝 {0} 個軟體...",
+  "uninstall.summary": "解除安裝彙總",
+  "uninstall.noPackages": "沒有可解除安裝的軟體。",
+  "uninstall.select": "選擇要解除安裝的軟體（空白鍵切換，Enter 確認）"
 }

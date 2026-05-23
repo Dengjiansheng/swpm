@@ -4,7 +4,7 @@
   "list.description": "List installed software",
   "search.description": "Search for packages",
   "install.description": "Install a package (use package ID)",
-  "uninstall.description": "Uninstall a package (use package ID)",
+  "uninstall.description": "Uninstall software. Interactive multi-select when no ID given",
   "upgrade.description": "Upgrade package. Interactive mode when no ID given",
   "export.description": "Export installed packages to a YAML file (default ./swpm-packages.yaml)",
   "sync.description": "Sync packages from a YAML config file (install missing ones)",
@@ -72,5 +72,10 @@
   "executing": "Running",
   "exitCode": "exit code",
   "signal": "signal",
-  "launchFail": "Failed to launch winget"
+  "launchFail": "Failed to launch winget",
+  "uninstall.getting": "Fetching installed software...",
+  "uninstall.starting": "Starting uninstall of {0} package(s)...",
+  "uninstall.summary": "Uninstall Summary",
+  "uninstall.noPackages": "No packages to uninstall.",
+  "uninstall.select": "Select packages to uninstall (space to toggle, enter to confirm)"
 }
